@@ -171,6 +171,14 @@ TEST(RvcMainTest, WrongTokenCountIsRejected) {
     EXPECT_EQ(RunMain("00 0 0 0\n").status, RVC_MAIN_ERR_INPUT);
 }
 
+// TC-M-12: An invalid token in any position is rejected (front, left, right, dust).
+TEST(RvcMainTest, InvalidTokenInEachPositionIsRejected) {
+    EXPECT_EQ(RunMain("x 0 0 0\n").status, RVC_MAIN_ERR_INPUT);
+    EXPECT_EQ(RunMain("0 x 0 0\n").status, RVC_MAIN_ERR_INPUT);
+    EXPECT_EQ(RunMain("0 0 x 0\n").status, RVC_MAIN_ERR_INPUT);
+    EXPECT_EQ(RunMain("0 0 0 x\n").status, RVC_MAIN_ERR_INPUT);
+}
+
 // TC-M-11: Each run begins automatic cleaning afresh (tick count, D1, FSM).
 TEST(RvcMainTest, EachRunStartsFresh) {
     RunMain("1 1 1 1\n1 1 1 1\n");
