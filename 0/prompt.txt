@@ -1,0 +1,1 @@
+Approved: D-1 to D-5. The FSM recorded interpretations 1–16 are accepted as written. Do not start system testing; this assignment only needs unit tests. Make sure everything is committed.
