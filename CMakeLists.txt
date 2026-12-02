@@ -36,6 +36,7 @@ set(RVC_CORE_SOURCES
   src/command_cleaner_mode.c
   src/issue_actuator_commands.c
   src/controller.c
+  src/rvc_main.c
 )
 
 add_library(rvc_core STATIC ${RVC_CORE_SOURCES} include/rvc_types.h)
@@ -71,3 +72,18 @@ rvc_add_unit_test(issue_actuator_commands_test tests/issue_actuator_commands_tes
 rvc_add_unit_test(issue_actuator_commands_order_test tests/issue_actuator_commands_order_test.cpp)
 rvc_add_unit_test(controller_test tests/controller_test.cpp)
 rvc_add_unit_test(rvc_main_test tests/rvc_main_test.cpp)
+
+# ---------------------------------------------------------------------------
+# RVC controller program (C main) and its end-to-end CLI check.
+# ---------------------------------------------------------------------------
+add_executable(rvc src/main.c)
+target_link_libraries(rvc PRIVATE rvc_core)
+target_compile_options(rvc PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_options(rvc PRIVATE ${RVC_TEST_LINK_OPTIONS})
+
+add_test(NAME RvcCli.BackwardDustScenario
+  COMMAND ${CMAKE_COMMAND}
+    -DEXE=$<TARGET_FILE:rvc>
+    -DINPUT=${CMAKE_SOURCE_DIR}/tests/cli/backward_dust_scenario.txt
+    -DEXPECTED=${CMAKE_SOURCE_DIR}/tests/cli/backward_dust_expected.txt
+    -P ${CMAKE_SOURCE_DIR}/tests/cli/run_cli_test.cmake)
