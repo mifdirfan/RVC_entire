@@ -55,3 +55,4 @@ endfunction()
 # ---------------------------------------------------------------------------
 # Unit tests are appended below as each module is developed (TDD RED step).
 # ---------------------------------------------------------------------------
+rvc_add_unit_test(sensor_store_test tests/sensor_store_test.cpp)
