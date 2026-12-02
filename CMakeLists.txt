@@ -65,3 +65,5 @@ rvc_add_unit_test(capture_sensor_values_test tests/capture_sensor_values_test.cp
 rvc_add_unit_test(generate_tick_test tests/generate_tick_test.cpp)
 rvc_add_unit_test(command_direction_test tests/command_direction_test.cpp)
 rvc_add_unit_test(command_cleaner_mode_test tests/command_cleaner_mode_test.cpp)
+rvc_add_unit_test(issue_actuator_commands_test tests/issue_actuator_commands_test.cpp)
+rvc_add_unit_test(issue_actuator_commands_order_test tests/issue_actuator_commands_order_test.cpp)
