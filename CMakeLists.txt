@@ -34,6 +34,7 @@ set(RVC_CORE_SOURCES
   src/generate_tick.c
   src/command_direction.c
   src/command_cleaner_mode.c
+  src/issue_actuator_commands.c
 )
 
 add_library(rvc_core STATIC ${RVC_CORE_SOURCES} include/rvc_types.h)
