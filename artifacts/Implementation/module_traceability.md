@@ -58,7 +58,9 @@ These match the solid arrows of the Structure Chart. The ordering rules are also
 
 Sensor modules do not call the Controller or the actuators. Actuator modules call nothing.
 
-## 4. Design deviations (for approval)
+## 4. Design deviations (approved)
+
+Status: D-1 to D-5 approved by the project owner on 2026-12-02.
 
 None of these adds control behaviour. They are initialization, input-source, and observation details that the Structure Chart leaves implicit.
 
@@ -78,4 +80,4 @@ None of these adds control behaviour. They are initialization, input-source, and
 - Left before right whenever both turns are possible.
 - CleanUpForward and CleanUpStopped share one handler: a continuing activation first, then a new activation when dust remains at the limit, then avoidance or Forward.
 
-Every row of the Level 4 transition table has a test (see `test_report.md` §3). Recorded interpretations 1–12 are implemented as written. None was resolved differently.
+Every row of the Level 4 transition table has a test (see `test_report.md` §3). Recorded interpretations 1–16 are implemented as written; 1–12 affect controller behaviour. The project owner accepted all 16 as written on 2026-12-02.

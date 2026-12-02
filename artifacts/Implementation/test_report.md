@@ -103,8 +103,8 @@ A follow-up test commit for `rvc_main` added invalid-token cases in the right an
 
 The controller tests passed on the first GREEN build. One test-side defect was fixed before the controller RED commit (run-length bookkeeping in TC-C-39), and one before the rvc_main RED commit (a helper named `Run` clashed with `testing::Test::Run`). Neither affected production code.
 
-## 5. Open items
+## 5. Decisions and scope
 
-- The FSM's recorded interpretations (dfd_level_4_fsm.md, items 1–16) are implemented as written. They still need human confirmation, as the SA artifacts note.
+- The FSM recorded interpretations (dfd_level_4_fsm.md, items 1–16) are implemented as written and were accepted as written by the project owner on 2026-12-02. Design deviations D-1 to D-5 were approved on the same date.
 - Tick length and sensor periods remain TBD. The host program advances one tick per input line.
-- System testing with the web-based simulator has not been done yet. It is the next phase.
+- System testing is out of scope for this assignment, which requires unit tests only. No web simulator or system test scenarios were produced.
