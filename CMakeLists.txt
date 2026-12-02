@@ -33,6 +33,7 @@ set(RVC_CORE_SOURCES
   src/capture_sensor_values.c
   src/generate_tick.c
   src/command_direction.c
+  src/command_cleaner_mode.c
 )
 
 add_library(rvc_core STATIC ${RVC_CORE_SOURCES} include/rvc_types.h)
