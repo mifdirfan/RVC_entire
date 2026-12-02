@@ -1,0 +1,11 @@
+# Front, left and right blocked; dust while backing up; then the left clears.
+# Tokens per tick: front left right dust (1, 0, or - for no new sample).
+1 1 1 0
+- - - 1
+- - - -
+- - - -
+- - - -
+- 0 - 0
+- - - -
+- - - -
+0 - - -
