@@ -29,6 +29,7 @@ include(GoogleTest)
 # Modules are appended here as they are implemented (TDD GREEN step).
 # ---------------------------------------------------------------------------
 set(RVC_CORE_SOURCES
+  src/sensor_store.c
 )
 
 add_library(rvc_core STATIC ${RVC_CORE_SOURCES} include/rvc_types.h)
