@@ -59,3 +59,4 @@ endfunction()
 # ---------------------------------------------------------------------------
 rvc_add_unit_test(sensor_store_test tests/sensor_store_test.cpp)
 rvc_add_unit_test(capture_sensor_values_test tests/capture_sensor_values_test.cpp)
+rvc_add_unit_test(generate_tick_test tests/generate_tick_test.cpp)
